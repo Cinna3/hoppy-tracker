@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Hoppy Tracker</title>
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .reset-wrap{max-width:440px;margin:14vh auto 0}
+  .reset-wrap h1{font-size:26px;font-weight:900;margin-bottom:8px}
+  .reset-wrap form{display:grid;gap:12px;margin-top:14px}
+  .reset-wrap form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--sub)}
+</style>
+</head>
+<body>
+<main class="panel reset-wrap">
+  <h1>Sign in to Hoppy Tracker</h1>
+  <p class="hint">Enter your email address or app username, plus your password.</p>
+  <div id="login-error" class="remind-empty" style="color:#fca5a5" hidden></div>
+  <form id="login-form">
+    <label>Email or username <input id="login-id" required autocomplete="username" placeholder="you@example.com or your username"></label>
+    <label>Password <span class="pw-wrap"><input id="login-pass" type="password" required autocomplete="current-password"><button type="button" class="pw-eye" data-pw-eye="login-pass" aria-label="Show password"></button></span></label>
+    <div><button class="btn primary" type="submit">Sign in</button></div>
+  </form>
+  <p class="hint" id="login-status" role="status"></p>
+  <p style="margin-top:14px;font-size:13.5px;color:var(--sub)">New here? <a href="./?auth=signup" style="color:var(--sky);font-weight:700">Create an account in the app</a></p>
+  <p style="margin-top:4px"><a href="./" style="color:var(--sky);font-weight:700">← Back to Hoppy Tracker</a></p>
+</main>
+<script src="config.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

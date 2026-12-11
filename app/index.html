@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoppy Tracker - Job Application Progress</title>
+<meta name="description" content="Track every job application from prepared to offer: KPI dashboard, funnel, kanban status board and per-process progress steppers.">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>Hoppy Tracker</h1>
+    <p>Track every application from prepared to offer - one hop at a time.</p>
+  </div>
+  <span id="auth-area" class="auth-area"></span>
+  <div class="stamp" id="stamp">Local data - nothing leaves this device</div>
+</header>
+
+<div class="acct-panel panel" id="account-panel" hidden>
+  <div class="io-row">
+    <span class="io-title">Account</span>
+    <span class="auth-user" id="acct-email"></span>
+    <input id="acct-username" placeholder="App username (optional)" maxlength="24" aria-label="App username">
+    <button class="btn" type="button" id="acct-save">Save username</button>
+    <button class="btn ghost" type="button" id="acct-clear">Clear</button>
+    <span class="io-hint">This name shows in the header instead of your email. Leave it empty and save (or Clear) to go back to showing your email.</span>
+  </div>
+  <div class="io-row" style="margin-top:14px;border-top:1px dashed var(--line);padding-top:14px">
+    <span class="io-title">Password</span>
+  </div>
+  <form id="pw-form" class="pw-form">
+    <label>Current password <span class="pw-wrap"><input id="pw-current" type="password" required autocomplete="current-password"><button type="button" class="pw-eye" data-pw-eye="pw-current" aria-label="Show password"></button></span></label>
+    <label>New password <span class="pw-wrap"><input id="pw-new" type="password" required autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-pw-eye="pw-new" aria-label="Show password"></button></span></label>
+    <label>Confirm new password <span class="pw-wrap"><input id="pw-confirm" type="password" required autocomplete="new-password"><button type="button" class="pw-eye" data-pw-eye="pw-confirm" aria-label="Show password"></button></span></label>
+    <div><button class="btn" type="submit">Change password</button></div>
+  </form>
+  <div class="io-row" style="margin-top:10px">
+    <span class="io-hint" style="width:auto">Forgot your current password?</span>
+    <button class="btn ghost" type="button" id="pw-recover">Send password reset email</button>
+  </div>
+  <p class="hint" id="pw-status" role="status"></p>
+</div>
+
+<div class="toolbar" role="toolbar" aria-label="Actions">
+  <button id="btn-add" class="btn primary" type="button">+ Add process</button>
+  <input id="search" type="search" placeholder="Search company or role..." aria-label="Search processes">
+  <select id="stage-filter" aria-label="Filter by stage">
+    <option value="">All stages</option>
+    <option value="prepared">Prepared</option>
+    <option value="applied">Applied</option>
+    <option value="interview">Interview</option>
+    <option value="next">Next Round</option>
+    <option value="offer">Offer</option>
+    <option value="closed">Closed</option>
+    <option value="notstarted">Not Started</option>
+  </select>
+  <button id="btn-share" class="btn" type="button" title="Copy a text summary of your progress">Share progress</button>
+  <button id="btn-io" class="btn io-btn" type="button" aria-expanded="false" aria-controls="io-panel" title="Import / Export" aria-label="Import / Export"><span class="io-bunny" data-bunny="io"></span></button>
+  <button id="btn-reset" class="btn ghost" type="button">Reset demo data</button>
+</div>
+
+<div class="io-panel panel" id="io-panel" hidden>
+  <div class="io-row">
+    <span class="io-title">Import / Export</span>
+    <button id="btn-export" class="btn" type="button">Export JSON</button>
+    <label class="btn">Import JSON
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </label>
+    <span class="io-hint">Export downloads a backup of all your processes. Import replaces current data with a Hoppy Tracker export file.</span>
+  </div>
+</div>
+
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+<section class="section collapsible" data-collapse="funnel">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Funnel</button></h2>
+  <div class="sec-body"><div class="panel" id="funnel"></div></div>
+</section>
+
+<section class="section collapsible" data-collapse="reminders">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Needs attention</button></h2>
+  <div class="sec-body"><div class="panel" id="reminders"></div></div>
+</section>
+
+<section class="section collapsible" data-collapse="board">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Status board</button></h2>
+  <div class="sec-body">
+    <p class="hint">Drag cards between columns to change stage, or click a card to open it.</p>
+    <div class="kanban" id="board"></div>
+  </div>
+</section>
+
+<section class="section collapsible" data-collapse="charts">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Process charts</button></h2>
+  <div class="sec-body"><div class="chart-grid" id="charts"></div></div>
+</section>
+
+<section class="section collapsible" data-collapse="insights">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Insights</button></h2>
+  <div class="sec-body"><div class="panel" id="insights"></div></div>
+</section>
+
+<section class="section collapsible" data-collapse="calendar">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Calendar</button></h2>
+  <div class="sec-body"><div class="panel" id="calendar"></div></div>
+</section>
+
+<section class="section collapsible" data-collapse="templates">
+  <h2><button type="button" class="sec-toggle" aria-expanded="true"><span class="chev">▾</span> Message templates</button></h2>
+  <div class="sec-body"><div class="panel" id="templates"></div></div>
+</section>
+
+<footer class="foot">Hoppy Tracker - data syncs to your account when signed in, and stays on this device otherwise. Export JSON regularly to keep a backup.</footer>
+
+<div class="modal-backdrop" id="detail-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Process detail">
+    <button class="modal-x" type="button" data-close-detail aria-label="Close">&times;</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="form-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Process form">
+    <button class="modal-x" type="button" data-close-form aria-label="Close">&times;</button>
+    <h3 id="form-title">Add process</h3>
+    <form id="process-form">
+      <input type="hidden" id="f-id">
+      <label>Company <input id="f-company" required></label>
+      <label>Role <input id="f-role" required></label>
+      <label>Stage
+        <select id="f-stage">
+          <option value="prepared">Prepared</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="next">Next Round</option>
+          <option value="offer">Offer</option>
+          <option value="closed">Closed</option>
+          <option value="notstarted">Not Started</option>
+        </select>
+      </label>
+      <label>Status <input id="f-status" placeholder="e.g. Applied - no reply"></label>
+      <label>Date <input id="f-date" placeholder="2026-12-08"></label>
+      <label>Next step <input id="f-next" placeholder="e.g. Awaiting recruiter reply"></label>
+      <label>Recruiter <input id="f-recruiter" placeholder="Name (channel)"></label>
+      <label>Note <textarea id="f-note" rows="3"></textarea></label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save process</button>
+        <button class="btn ghost" type="button" data-close-form>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="auth-modal" hidden>
+  <div class="modal auth-modal" role="dialog" aria-modal="true" aria-label="Sign in">
+    <button class="modal-x" type="button" data-close-auth aria-label="Close">&times;</button>
+    <h3>Sign in to Hoppy Tracker</h3>
+    <p class="hint">Syncs your processes across devices. Without signing in, data stays in this browser only.</p>
+    <form id="auth-form">
+      <label>App username (optional) <input id="auth-username" maxlength="24" placeholder="Shown instead of your email" autocomplete="username"></label>
+      <label>Email <input id="auth-email" type="email" required autocomplete="email"></label>
+      <label>Password <input id="auth-password" type="password" required autocomplete="current-password"></label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Sign in</button>
+        <button class="btn" type="button" id="auth-signup">Create account</button>
+      </div>
+    </form>
+    <div style="margin-top:4px">
+      <button class="btn ghost" type="button" id="auth-recover">Forgot your password? Send reset email</button>
+    </div>
+    <div class="oauth-row">
+      <button class="btn" type="button" id="auth-github">Continue with GitHub</button>
+      <button class="btn" type="button" id="auth-google">Continue with Google</button>
+    </div>
+    <p class="hint" id="auth-status" role="status"></p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reset-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Set a new password">
+    <h3>Set a new password</h3>
+    <p class="hint">You followed the password recovery link. Choose a new password to finish recovering your account.</p>
+    <form id="reset-form">
+      <label>New password <span class="pw-wrap"><input id="reset-new" type="password" required autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-pw-eye="reset-new" aria-label="Show password"></button></span></label>
+      <label>Confirm new password <span class="pw-wrap"><input id="reset-confirm" type="password" required autocomplete="new-password"><button type="button" class="pw-eye" data-pw-eye="reset-confirm" aria-label="Show password"></button></span></label>
+      <div class="form-actions"><button class="btn primary" type="submit">Set new password</button></div>
+    </form>
+    <p class="hint" id="reset-status" role="status"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="config.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Hoppy Tracker",
+  "short_name": "Hoppy",
+  "description": "Track job applications from prepared to offer: KPI dashboard, funnel, kanban board and progress steppers.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

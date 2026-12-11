@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset password - Hoppy Tracker</title>
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .reset-wrap{max-width:440px;margin:14vh auto 0}
+  .reset-wrap h1{font-size:26px;font-weight:900;margin-bottom:8px}
+  .reset-wrap form{display:grid;gap:12px;margin-top:14px}
+  .reset-wrap form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--sub)}
+</style>
+</head>
+<body>
+<main class="panel reset-wrap">
+  <h1>Reset your password</h1>
+  <p class="hint">You followed the Hoppy Tracker recovery link. Choose a new password below - you will be signed in to the app right after.</p>
+  <div id="reset-loading" class="remind-empty">Checking your reset link...</div>
+  <div id="reset-form-wrap" hidden>
+    <form id="reset-form">
+      <label>New password <span class="pw-wrap"><input id="reset-new" type="password" required autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-pw-eye="reset-new" aria-label="Show password"></button></span></label>
+      <label>Confirm new password <span class="pw-wrap"><input id="reset-confirm" type="password" required autocomplete="new-password"><button type="button" class="pw-eye" data-pw-eye="reset-confirm" aria-label="Show password"></button></span></label>
+      <div><button class="btn primary" type="submit">Set new password</button></div>
+    </form>
+    <p class="hint" id="reset-status" role="status"></p>
+  </div>
+  <div id="reset-success" class="remind-empty" style="color:var(--green);font-weight:800" hidden>Password updated successfully. Taking you to the sign-in page...</div>
+  <div id="reset-error" class="remind-empty" style="color:#fca5a5" hidden></div>
+  <p style="margin-top:16px"><a href="./" style="color:var(--sky);font-weight:700">← Back to Hoppy Tracker</a></p>
+</main>
+<script src="config.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="reset.js"></script>
+</body>
+</html>
